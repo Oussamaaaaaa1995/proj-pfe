@@ -1,23 +1,26 @@
-import logo from './logo.svg';
+// App.js
+import React, { useEffect } from 'react';
 import './App.css';
+import InspectionForm from './Components/formulaire';
+import { fetchProducts } from './api'; 
 
 function App() {
+  useEffect(() => {
+    fetchProducts()
+      .then(response => {
+        console.log('Produits:', response.data);
+      })
+      .catch(error => {
+        console.error('Erreur lors de la récupération des produits:', error);
+      });
+  }, []);
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Bienvenue</h1>
       </header>
+      <InspectionForm />
     </div>
   );
 }
